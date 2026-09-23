@@ -41,7 +41,7 @@ PPT는 다른 스킬의 산출물을 입력으로 받으므로 항상 마지막�
 | `data-visualization` | 미착수. matplotlib/plotly. **그래프 출력 경로·형식 규약을 스킬에 명시해야 한다** — PPT 스킬이 그 이미지를 받는다 |
 | `research-slides` | 미착수. `python-pptx`. `add_chart()`는 편집 가능한 네이티브 차트, `add_picture()`는 이미지. 복잡한 시각화는 이미지가 유연하다 |
 | `profile-setup`의 CLI 전환 | 미착수. [염두에 둘 문제](Known-Issues) 4번 |
-| 이슈 #1 | hand-off 재개 절차가 실제로 도는지 미검증 |
+| 세션 재개 검증 | 미검증. 아래 「재개 절차 검증」 |
 | 머지된 브랜치 정리 | `feat/research-skills` · `fix/onboarding-gaps` · `fix/orchestration-runtime` |
 
 ## 확정된 결정 — 뒤집지 않는다
@@ -57,3 +57,28 @@ PPT는 다른 스킬의 산출물을 입력으로 받으므로 항상 마지막�
 - **검토 라운드 상한 2** (최초 1 + 재검토 1).
 - **동시 실행 상한을 문서에 숫자로 박지 않는다.** `research-orchestration` 1절이 공급한다
   (기본 동시 2 · 총 5).
+
+## 재개 절차 검증 (미착수)
+
+세션 재개 절차가 **문서로만 있고 실제로 돌려보지 않았다.** `references/level1.md`
+「레벨 1 재개」와 `references/level2.md` 「재개」가 대상이다.
+
+**왜 중요한가** — codex를 하루 종일 쓰되 hand-off로 세션을 넘기는 사용 패턴이 예정돼 있다.
+재개가 안 되면 hand-off할 때마다 팬아웃을 처음부터 다시 설계하게 되고, 이미 띄운 워커를
+중복 기동할 위험도 있다. `GRAPH.md`를 `.agents/orchestration/`에 두어 세션이 끊겨도
+살아남게 설계한 것이 이 검증의 전제다.
+
+**재개가 딛고 서는 것** — Paseo가 자식 에이전트의 `labels`에 `paseo.parent-agent-id`를
+넣는다. 이 값이 실제로 붙는 것은 확인됐다. 이전 세션의 자식을 그것으로 가려내고
+`GRAPH.md`의 `agentId`와 대조한다.
+
+조회 수단은 `paseo ls --json`이다. `--label key=value`로 거를 수 있다.
+**`0.3.0` 이전 문서에 있던 `list_agents`는 codex 세션에 존재하지 않는다**
+([염두에 둘 문제](Known-Issues) 1번).
+
+**검증 방법**
+
+1. 워커 2개를 띄운 상태에서 `GRAPH.md`에 `agentId`가 기록된 것을 확인한다.
+2. 세션을 끊는다.
+3. 새 세션에서 같은 요청을 이어받게 한다.
+4. 이미 띄운 워커를 중복 기동하지 않고 `GRAPH.md`의 상태에서 이어가는지 본다.
