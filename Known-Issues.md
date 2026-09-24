@@ -38,13 +38,22 @@
 실행 경로 · 권한 · 승인 · 성공 여부를 정하는 지시는 본문에 남긴다. 이건
 `skill-authoring.md` 5절의 규칙이기도 하다.
 
-## 4. `profile-setup`이 아직 MCP 도구를 지시한다
+## 4. `profile-setup`의 MCP 의존이 일부 남아 있다
 
-`SKILL.md`가 `list_profiles` · `list_providers`를 부르라고 한다(약 50건). 스크립트
-`manage_profiles.py`는 이미 `paseo` CLI를 쓰므로 **스크립트 경로는 동작**하지만, 에이전트가
-직접 조회하는 경로는 codex에서 깨져 있다.
+기존 프로필 조회는 `python scripts/manage_profiles.py --list`로, provider·모델 조회는
+`paseo provider ls --json`과 `paseo provider models <provider> --json`으로 할 수 있게 됐다.
+이 두 경로는 codex에 MCP 도구가 없어도 막히지 않는다.
 
-워커 기동과 무관해 `0.3.0` 범위 밖으로 뒀다. 프로필을 다루는 작업을 하게 되면 먼저 본다.
+하지만 두 자리는 아직 MCP 없이는 확인할 수 없다.
+
+1. **등록 뒤 데몬 확인.** `--apply` 뒤에는 MCP `list_profiles`를 다시 호출해 데몬 값을
+   받아 디스크 값과 대조하라고 한다. `paseo profile` 하위 명령은 없으므로 CLI 대체 경로가
+   없다. 이 확인을 못 하면 등록된 설정과 데몬에 반영된 값이 같은지 판정할 수 없다.
+2. **mode 전체 목록.** `inspect_provider`가 주는 mode 전체 목록은 CLI로 얻을 수 없다. MCP가
+   없으면 `modeId`를 조회값으로 확정할 수 없으므로 그 한계를 사용자에게 알리고, 조회에 없는
+   값을 추측해 넣지 않는다.
+
+codex에서 프로필을 다룰 때는 위 두 확인이 필요한지 먼저 가린다.
 
 ## 5. 2단 구조는 확정되지 않았다
 
