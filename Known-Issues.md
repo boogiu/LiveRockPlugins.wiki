@@ -132,6 +132,6 @@ Claude 설치본 디렉터리에 `.in_use`가 있으면 실행 중인 세션이 
 - **SVG·Lucide 패키지를 import할 수 없다**(`react-native-svg`, `lucide-react-native` 금지). 로고는 작은 PNG를
   데이터 URI로 `Image`에 넣었다. provider 로고를 가져다 쓰는 API는 없다.
 - 디렉터리로 설치한 플러그인은 **복사하지 않고 그 경로를 가리킨다.** 고친 뒤 `paseo plugin reload <id>`면
-  반영된다. 앱 번들 CLI(`C:\Program Files\Paseoesourcesin\paseo.cmd`)가 데몬과 버전이 맞는다.
+  반영된다. 앱 번들 CLI(`C:\Program Files\Paseo\resources\bin\paseo.cmd`)가 데몬과 버전이 맞는다.
 - 화면 확인은 창 캡처로 했다. 에이전트가 앱을 직접 누를 수는 없어서, 캡처로 버튼 위치를 확인하고
   그 좌표에 클릭을 보냈다. 누르기 전에 목표 지점을 잘라 확대해 버튼 위인지 검산했다.
