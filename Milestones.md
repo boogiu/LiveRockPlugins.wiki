@@ -1,5 +1,16 @@
 # 마일스톤
 
+## 완료 — `0.4.1` (2026-09-24)
+
+커밋 `298d82a` · `334e216`.
+
+스킬 작성 규격(`references/skill-authoring.md`)이 아직 "codex 전용, 매니페스트 둘"이라고
+적고 있었다. 두 호스트·매니페스트 넷으로 고쳤다. 옛 문구를 따르면 새 스킬을 한쪽 호스트에만
+등록하고 끝난 것으로 판단하게 된다.
+
+논문 정독 시험 결과를 `MEASUREMENTS.md`에 남겼다 — 정리 노트가 목표 40줄 대비 81줄로 나왔고,
+후보 3편 중 2편은 전문 접근이 막혔으며, 워커가 PDF 도구를 스스로 설치했다.
+
 ## 완료 — `0.4.0` (2026-09-24)
 
 커밋 `48488b5` · `d0c1038` · `a76ab10` · `59c4d11` · `16e0e70`.
@@ -57,7 +68,8 @@ PPT는 다른 스킬의 산출물을 입력으로 받으므로 항상 마지막�
 | `data-visualization` | 미착수. matplotlib/plotly. **그래프 출력 경로·형식 규약을 스킬에 명시해야 한다** — PPT 스킬이 그 이미지를 받는다 |
 | `research-slides` | 미착수. `python-pptx`. `add_chart()`는 편집 가능한 네이티브 차트, `add_picture()`는 이미지. 복잡한 시각화는 이미지가 유연하다 |
 | 세션 재개 검증 | 미검증. 아래 「재개 절차 검증」 |
-| 머지된 브랜치 정리 | `feat/research-skills` · `fix/onboarding-gaps` · `fix/orchestration-runtime` |
+| Claude 마켓 매니페스트 버전 | `.claude-plugin/marketplace.json`의 `version` 두 곳이 `0.4.0`에 멈춰 있다. `0.4.1` 상승 커밋이 `plugin.json` 둘만 고치고 이 파일을 빠뜨렸다. codex 마켓 매니페스트에는 `version`이 없어 이 문제가 없다 |
+| 프리셋 모델 | `research-presets-*.json` 셋이 아직 `gpt-5.6-*`·`claude-sonnet-5`를 지정한다. 옛 모델도 조회 목록에 있어 당장 깨지지는 않는다. 개발 PC 프로필은 2026-09-29에 `gpt-6-*`·`claude-opus-5-5`로 올렸다 |
 
 ## 확정된 결정 — 뒤집지 않는다
 

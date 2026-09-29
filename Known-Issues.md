@@ -11,6 +11,10 @@
 `daemon.mcp.injectIntoAgents`가 `true`여도 마찬가지다. 이 설정은 codex 세션에 MCP를
 주입하는 경로가 아니다.
 
+**Claude Code 세션은 다르다.** 같은 설정을 켜고 데몬을 reload한 뒤 **새로 시작한** claude
+세션에는 `mcp__paseo__*` 도구가 주입됐다. 이미 떠 있던 세션에는 안 붙는다 — 도구 목록은 세션
+시작 시점에 정해진다. codex 세션에도 지금은 주입되는지는 그 뒤로 다시 확인하지 않았다.
+
 **새 스킬을 쓸 때 MCP 도구 이름을 지시에 넣지 않는다.** `paseo` CLI를 쓴다.
 **프로필 조회에 해당하는 `paseo` 하위 명령은 존재하지 않는다.**
 
@@ -90,3 +94,14 @@ PowerShell `(Get-Content $p | Measure-Object -Line).Lines`는 **빈 줄을 세�
 
 줄 수를 합격 기준으로 쓰는 점검에서 통과·실패가 갈릴 수 있다. 에이전트가 낸 줄 수가
 기대와 다르면 **지어낸 값이라고 판단하기 전에 어느 방법으로 셌는지 본다.**
+
+## 9. codex의 데몬 기본 모드가 `auto-review`다
+
+`paseo provider ls`의 codex `defaultMode`가 `auto-review`다(2026-09-29 확인).
+"`auto-review`는 쓰지 않는다"는 확정 결정과 어긋나는 기본값이다.
+
+프로필은 전부 `modeId`를 명시하므로 영향이 없다. 그러나 **프로필 없이 띄운 codex 에이전트는
+`auto-review`로 뜬다.** `agent-orchestration`이 값을 직접 구성할 때는 모드를 명시하도록
+본문에 규칙이 있으니, 워커를 띄울 때 `--mode`를 빠뜨리지 않는다.
+
+Paseo 전역 설정이라 저장소가 바꿀 수 있는 값이 아니다.
